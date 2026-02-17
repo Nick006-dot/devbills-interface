@@ -1,0 +1,62 @@
+import { useId, type InputHTMLAttributes, type ReactNode } from "react"
+
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+    fullWidth?: boolean
+    icon?: ReactNode
+    label?: string
+    error?: string
+}
+
+const Input = ({
+    icon,
+    fullWidth = true,
+    error,
+    label,
+    ...rest
+}: InputProps) => {
+    const generatedId = useId()
+    const { id, className, ...inputProps } = rest
+
+    const inputId = id ?? generatedId
+
+    return (
+        <div className={`${fullWidth ? "w-full" : ""} mb-4`}>
+            {label && (
+                <label
+                    htmlFor={inputId}
+                    className="block text-sm font-medium text-gray-50 mb-2"
+                >
+                    {label}
+                </label>
+            )}
+
+            <div className="relative">
+                {icon && (
+                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                        {icon}
+                    </div>
+                )}
+
+                <input
+                    id={inputId}
+                    className={`
+                        block w-full rounded-xl border bg-gray-800 px-4 py-3 text-sm text-gray-100
+                        transition-all focus:outline-none focus:ring-2
+                        ${icon ? "pl-10" : ""}
+                        ${error
+                            ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                            : "border-gray-700 focus:border-primary-500 focus:ring-primary-500/20"}
+                        ${className ?? ""}
+                    `}
+                    {...inputProps}
+                />
+            </div>
+
+            {error && (
+                <p className="mt-1 text-sm text-red-500">{error}</p>
+            )}
+        </div>
+    )
+}
+
+export default Input
